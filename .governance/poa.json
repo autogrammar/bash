@@ -1,0 +1,32 @@
+{
+  "schema": "poa.process/v1",
+  "process_ref": "poa://autogrammar.bash/process/grammar-verify/v1",
+  "title": "Verify bash autogrammar governance and scripts",
+  "owner": "service:autogrammar-bash",
+  "input_schema_ref": "schema://autogrammar.bash/grammar-verify/input/v1",
+  "output_schema_ref": "schema://autogrammar.bash/grammar-verify/output/v1",
+  "policy_refs": [
+    "policy://autogrammar.bash/governance/read-only-check/v1"
+  ],
+  "steps": [
+    {
+      "id": "verify-governance",
+      "capability_ref": "capability://autogrammar.bash/governance/check/v1",
+      "kind": "query",
+      "effects": [
+        "read_data"
+      ],
+      "depends_on": [],
+      "requires_approval": false,
+      "timeout_seconds": 60,
+      "max_attempts": 1,
+      "idempotency": "read_only",
+      "verification": [
+        {
+          "capability_ref": "capability://autogrammar.bash/governance/verify-output/v1",
+          "expectation_schema_ref": "schema://autogrammar.bash/governance/pass/v1"
+        }
+      ]
+    }
+  ]
+}
